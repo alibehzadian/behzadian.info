@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ali Behzadian — What Breaks First (System Design for Senior &amp; Staff Engineers)</title>
+  <meta name="description" content="Ali Behzadian — Senior backend engineer and author of What Breaks First: System Design Interviews for Senior and Staff Backend Engineers. Download the free 5-chapter interactive sample.">
+  <meta name="author" content="Ali Behzadian">
+
+  <!-- Open Graph / Social preview -->
+  <meta property="og:title" content="What Breaks First — System Design for Senior &amp; Staff Engineers">
+  <meta property="og:description" content="Most system design prep stops when the first diagram works. Download 5 complete chapters + 5 Staff Whiteboard Traps free (no signup).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://behzadian.info/what-breaks-first/">
+  <meta property="og:image" content="https://behzadian.info/assets/img/sampler-cover.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@BehzadianAli">
+  <meta name="twitter:title" content="What Breaks First — System Design for Senior &amp; Staff Engineers">
+  <meta name="twitter:description" content="Most system design prep stops when the first diagram works. Download 5 complete chapters + 5 Staff Whiteboard Traps free (no signup).">
+  <meta name="twitter:image" content="https://behzadian.info/assets/img/sampler-cover.jpg">
+
+  <link rel="canonical" href="https://behzadian.info/what-breaks-first/">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <!-- Minimal Sticky Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Ali Behzadian</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../">← Home</a>
+        <a href="#free-sample">Free Sample</a>
+        <a href="#book">28 Problems</a>
+        <a href="#youtube">YouTube</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="../downloads/what-breaks-first-free-sampler.pdf" download>Free 5 Chapters ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="author-eyebrow">
+            <img src="../assets/img/ali-profile.jpg" alt="Ali Behzadian">
+            <span><strong>Ali Behzadian</strong> · 20+ years in fintech, payments &amp; distributed systems</span>
+          </div>
+          <h1>
+            Most system design prep stops when the first diagram works.
+            <span class="accent">That is where the Staff interview starts.</span>
+          </h1>
+          <p class="hero-lead">
+            I wrote <em>What Breaks First</em> for the second half of the room: 28 classic backend problems taken past the happy path into the exact races, hot shards, clock lies, and timeout bugs you need to raise before the interviewer asks.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="../downloads/what-breaks-first-free-sampler.pdf" download>
+              Download 5 Free Chapters (PDF) ↓
+            </a>
+            <a class="btn btn-outline" href="#get-the-book">
+              Get the Full Book →
+            </a>
+          </div>
+          <p class="hero-note">
+            102-page interactive sample · 5 complete unabridged chapters + 5 whiteboard traps · zero email or signup required.
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="book-frame">
+            <img src="../assets/img/book-cover.jpg" alt="Cover of What Breaks First: System Design Interviews for Senior and Staff Backend Engineers by Ali Behzadian">
+          </div>
+          <div class="book-meta-strip">
+            <span>571 Pages</span>
+            <span>28 Problems + 6 Short Round</span>
+            <span>PDF · EPUB · Print</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive 30-Second Trap Preview -->
+    <section class="section">
+      <div class="container">
+        <div class="kicker">Try It Right Now · 30 Seconds</div>
+        <h2 class="section-title">Test Your Instinct Before You Download Anything</h2>
+        <p class="section-desc">
+          Every chapter in the book opens with a working version-one design — and immediately asks <em>what breaks first</em>. Try two real traps from the free sample right here:
+        </p>
+
+        <div class="trap-card" id="live-trap">
+          <div class="trap-header">
+            <div class="trap-header-left">
+              <small data-trap-eyebrow></small>
+              <h3 data-trap-heading></h3>
+            </div>
+            <div class="trap-switcher" role="tablist" aria-label="Choose a sample trap">
+              <button type="button" class="trap-tab active" data-trap-id="payment">Trap 1: Payments</button>
+              <button type="button" class="trap-tab" data-trap-id="viral">Trap 2: Viral Link</button>
+            </div>
+          </div>
+
+          <div class="trap-body">
+            <div class="incident-box">
+              <div>
+                <span class="incident-tag" data-trap-time></span>
+                <span class="incident-title" data-trap-title></span>
+              </div>
+              <p data-trap-body></p>
+            </div>
+
+            <div class="trap-options" data-trap-options></div>
+
+            <div class="trap-verdict" data-trap-verdict aria-live="polite">
+              <div class="trap-verdict-head" data-trap-verdict-head></div>
+              <p data-trap-verdict-text></p>
+              <a class="trap-verdict-cta" href="../downloads/what-breaks-first-free-sampler.pdf" download>
+                Get all 5 interactive challenges + 5 full chapters in the free PDF (no signup) →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free 5-Chapter Interactive Sample -->
+    <section class="section section-alt" id="free-sample">
+      <div class="container">
+        <div class="sampler-grid">
+          <div class="sampler-cover-wrap">
+            <img src="../assets/img/sampler-cover.jpg" alt="Free Interactive Sample cover: The 5-Problem Stress Test">
+          </div>
+
+          <div>
+            <div class="kicker">Free Interactive Sample · 102 Pages</div>
+            <h2 class="section-title">The 5-Problem Stress Test (Direct PDF, No Email Gate)</h2>
+            <p class="section-desc">
+              Judge the book by holding five real, unabridged chapters — connected by five distinct whiteboard drills (cascade ranking, code review, consistency sorting, 3:00 AM incident fallout, and an Uber vs. Yelp architecture diff) plus a 100-point Staff calibration scorecard.
+            </p>
+
+            <ul class="rounds-list">
+              <li>
+                <span class="round-badge">R1 · Ch. 1</span>
+                <div>
+                  <strong>URL Shortener</strong>
+                  <span>Rank the Cascade (1 → 4) · Hot cache shards, Bloom filter sizing, and check-then-insert races.</span>
+                </div>
+              </li>
+              <li>
+                <span class="round-badge">R2 · Ch. 4</span>
+                <div>
+                  <strong>Distributed Unique ID Generator</strong>
+                  <span>Code Review (PR #418) · Backward NTP clock jumps, worker collisions, and 53-bit JSON precision.</span>
+                </div>
+              </li>
+              <li>
+                <span class="round-badge">R3 · Ch. 18</span>
+                <div>
+                  <strong>Ride-Sharing System (Uber)</strong>
+                  <span>Consistency Budget Sort · Ephemeral GPS pings vs. linearizable CAS driver locking.</span>
+                </div>
+              </li>
+              <li>
+                <span class="round-badge">R4 · Ch. 21</span>
+                <div>
+                  <strong>Payment Processing System</strong>
+                  <span>3:00 AM Incident Fallout · Why a timeout is an unknown, idempotency keys, and double-entry ledgers.</span>
+                </div>
+              </li>
+              <li>
+                <span class="round-badge">R5 · Ch. 28</span>
+                <div>
+                  <strong>Proximity / Nearby-Search Service (Yelp)</strong>
+                  <span>Architecture Diff: Uber vs. Yelp · Why reusing Uber's geo index explodes in Midtown Manhattan.</span>
+                </div>
+              </li>
+            </ul>
+
+            <a class="btn btn-primary" href="../downloads/what-breaks-first-free-sampler.pdf" download>
+              Download Free 102-Page PDF ↓
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Book 28-Problem Map -->
+    <section class="section" id="book">
+      <div class="container">
+        <div class="toc-controls">
+          <div>
+            <div class="kicker">Inside the Full 571-Page Book</div>
+            <h2 class="section-title">All 28 Classic Problems + The Short Round</h2>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter chapters">
+            <button type="button" class="filter-btn active" data-filter="all">All 28 Chapters</button>
+            <button type="button" class="filter-btn" data-filter="free">5 Free in Sample</button>
+          </div>
+        </div>
+        <p class="section-desc">
+          Each problem follows the same battle-tested sequence: realistic interview dialogue, working happy-path design, unprompted failure modes, production techniques from first principles, and a defensible version-two architecture.
+        </p>
+
+        <div class="toc-grid">
+          <div class="toc-item is-free"><span><span class="toc-num">01</span>URL Shortener</span><span class="toc-free-tag">Free Sample</span></div>
+          <div class="toc-item"><span><span class="toc-num">02</span>Distributed Rate Limiter</span></div>
+          <div class="toc-item"><span><span class="toc-num">03</span>Distributed Cache</span></div>
+          <div class="toc-item is-free"><span><span class="toc-num">04</span>Distributed Unique ID Generator</span><span class="toc-free-tag">Free Sample</span></div>
+          <div class="toc-item"><span><span class="toc-num">05</span>Key-Value Store (Dynamo-style)</span></div>
+          <div class="toc-item"><span><span class="toc-num">06</span>Distributed Message Queue (Kafka-like)</span></div>
+          <div class="toc-item"><span><span class="toc-num">07</span>Distributed Job Scheduler</span></div>
+          <div class="toc-item"><span><span class="toc-num">08</span>Distributed File Storage (Dropbox/S3-like)</span></div>
+          <div class="toc-item"><span><span class="toc-num">09</span>Content Delivery Network (CDN)</span></div>
+          <div class="toc-item"><span><span class="toc-num">10</span>API Gateway / Throttling Layer</span></div>
+          <div class="toc-item"><span><span class="toc-num">11</span>News Feed (Facebook/Instagram)</span></div>
+          <div class="toc-item"><span><span class="toc-num">12</span>Twitter (Tweet, Follow, Timeline, Search)</span></div>
+          <div class="toc-item"><span><span class="toc-num">13</span>Chat / Messaging System (WhatsApp)</span></div>
+          <div class="toc-item"><span><span class="toc-num">14</span>Notification System (Push/Email/SMS Fanout)</span></div>
+          <div class="toc-item"><span><span class="toc-num">15</span>Social Graph / Friend Recommendation</span></div>
+          <div class="toc-item"><span><span class="toc-num">16</span>Video Streaming Platform (YouTube)</span></div>
+          <div class="toc-item"><span><span class="toc-num">17</span>Live Comment / Reaction Stream (Live Sports App)</span></div>
+          <div class="toc-item is-free"><span><span class="toc-num">18</span>Ride-Sharing System (Uber)</span><span class="toc-free-tag">Free Sample</span></div>
+          <div class="toc-item"><span><span class="toc-num">19</span>Ticket / Seat Booking System (Ticketmaster)</span></div>
+          <div class="toc-item"><span><span class="toc-num">20</span>E-commerce Order &amp; Inventory System</span></div>
+          <div class="toc-item is-free"><span><span class="toc-num">21</span>Payment Processing System</span><span class="toc-free-tag">Free Sample</span></div>
+          <div class="toc-item"><span><span class="toc-num">22</span>Food Delivery System (DoorDash)</span></div>
+          <div class="toc-item"><span><span class="toc-num">23</span>Search Autocomplete / Typeahead</span></div>
+          <div class="toc-item"><span><span class="toc-num">24</span>Web Crawler</span></div>
+          <div class="toc-item"><span><span class="toc-num">25</span>Ad Click Aggregation &amp; Counting System</span></div>
+          <div class="toc-item"><span><span class="toc-num">26</span>Distributed Logging &amp; Metrics Monitoring System</span></div>
+          <div class="toc-item"><span><span class="toc-num">27</span>Google Docs (Real-Time Collaborative Editing)</span></div>
+          <div class="toc-item is-free"><span><span class="toc-num">28</span>Proximity / Nearby-Search Service (Yelp)</span><span class="toc-free-tag">Free Sample</span></div>
+        </div>
+
+        <div class="short-round-box">
+          <h4>Plus The Short Round — 6 Rapid-Fire Staff Systems</h4>
+          <div class="short-round-list">
+            <span>· Real-Time Leaderboard</span>
+            <span>· Distributed Lock Service</span>
+            <span>· Stock Exchange Matching Engine</span>
+            <span>· Webhook Delivery Platform</span>
+            <span>· Feature Flags &amp; Dynamic Configuration</span>
+            <span>· LLM Inference Gateway</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get the Full Book -->
+    <section class="section section-alt" id="get-the-book">
+      <div class="container">
+        <div class="kicker">Get the Complete Edition</div>
+        <h2 class="section-title">28 Problems. 571 Pages. Digital or Print.</h2>
+        <p class="section-desc">
+          Pick the format you actually study from — DRM-free digital direct from me, or a physical desk reference you can mark up with a pen.
+        </p>
+
+        <div class="buy-grid">
+          <div class="buy-card featured">
+            <div>
+              <span class="buy-tag">Instant Digital · Direct</span>
+              <h3>PDF + EPUB Bundle</h3>
+              <div class="buy-price">€39.99 · DRM-Free</div>
+              <p>
+                Read on your laptop, tablet, or e-reader. Includes all 28 full chapters, diagrams, worked sizing numbers, and the 6-problem Short Round — delivered immediately via Payhip.
+              </p>
+            </div>
+            <div>
+              <a class="btn btn-amber" href="https://payhip.com/alibehzadian" target="_blank" rel="noopener">
+                Buy Direct on Payhip →
+              </a>
+            </div>
+          </div>
+
+          <div class="buy-card">
+            <div>
+              <span class="buy-tag">Print Editions Worldwide</span>
+              <h3>Paperback &amp; Hardcover</h3>
+              <div class="buy-price">571 Pages · Amazon &amp; Major Bookstores</div>
+              <p>
+                Available worldwide through Amazon and major international bookshops. Order from your preferred store below:
+              </p>
+              <div class="store-links">
+                <a class="store-pill" href="https://www.amazon.com/s?k=9783982968414" target="_blank" rel="noopener">Amazon US</a>
+                <a class="store-pill" href="https://www.amazon.de/s?k=9783982968414" target="_blank" rel="noopener">Amazon DE</a>
+                <a class="store-pill" href="https://www.thalia.de/suche?sq=9783982968414" target="_blank" rel="noopener">Thalia</a>
+                <a class="store-pill" href="https://www.hugendubel.de/de/quickSearch?searchString=9783982968414" target="_blank" rel="noopener">Hugendubel</a>
+                <a class="store-pill" href="https://blackwells.co.uk/bookshop/product/9783982968414" target="_blank" rel="noopener">Blackwell's UK</a>
+                <a class="store-pill" href="https://www.barnesandnoble.com/s/9783982968414" target="_blank" rel="noopener">Barnes &amp; Noble</a>
+              </div>
+            </div>
+            <div class="isbn-note">
+              <span style="white-space:nowrap">Paperback ISBN: 978-3-9829684-1-4</span> &nbsp;·&nbsp; <span style="white-space:nowrap">Hardcover ISBN: 978-3-9829684-2-1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- YouTube & Follow Along -->
+    <section class="section" id="youtube">
+      <div class="container">
+        <div class="kicker">Video &amp; Ongoing Engineering</div>
+        <h2 class="section-title">Where the Failures Continue</h2>
+        <p class="section-desc">
+          Books freeze on publication day. Production failures do not. Follow the channel and visual notes below for live walkthroughs, real outages, and new architecture breakdowns.
+        </p>
+
+        <div class="yt-spotlight">
+          <div>
+            <div class="kicker">YouTube · Primary Channel</div>
+            <h3>Watch Systems Break Live</h3>
+            <p>
+              Deep-dive Staff system design walkthroughs, standalone backend techniques from first principles, and timely engineering failures — visual, calm, and backed by real numbers.
+            </p>
+            <a class="btn btn-amber" href="https://www.youtube.com/@alibehzadian" target="_blank" rel="noopener">
+              Subscribe on YouTube (@alibehzadian) →
+            </a>
+          </div>
+          <ul class="yt-pillars">
+            <li><strong>Short Explainers (&lt; 3 min):</strong> One production break, one worked number, zero fluff.</li>
+            <li><strong>Technique Deep Dives (8–15 min):</strong> Bloom filters, fencing tokens, quorums, idempotency, CRDTs.</li>
+            <li><strong>Full Walkthroughs:</strong> Happy path → failure modes → defensible version-two design.</li>
+          </ul>
+        </div>
+
+        <div class="follow-list">
+          <div class="follow-item">
+            <div class="follow-item-top">
+              <strong>LinkedIn</strong>
+              <a href="https://www.linkedin.com/in/ali-behzadian" target="_blank" rel="noopener">linkedin.com/in/ali-behzadian →</a>
+            </div>
+            <span>Single-page architecture diagrams, sizing plates, and real debugging stories.</span>
+          </div>
+
+          <div class="follow-item">
+            <div class="follow-item-top">
+              <strong>X (Twitter)</strong>
+              <a href="https://x.com/BehzadianAli" target="_blank" rel="noopener">x.com/BehzadianAli →</a>
+            </div>
+            <span>Short failure modes, 60-second whiteboard traps, and backend architecture threads.</span>
+          </div>
+
+          <div class="follow-item">
+            <div class="follow-item-top">
+              <strong>Blog, GitHub &amp; Stack Overflow</strong>
+              <span>
+                <a href="https://blog.behzadian.info" target="_blank" rel="noopener">Blog</a> ·
+                <a href="https://github.com/alibehzadian" target="_blank" rel="noopener">GitHub</a> ·
+                <a href="https://stackoverflow.com/users/1152549/ali-behzadian-nejad" target="_blank" rel="noopener">Stack Overflow</a>
+              </span>
+            </div>
+            <span>Long-form engineering essays, JVM benchmarks, and open technical notes.</span>
+          </div>
+
+          <div class="follow-item">
+            <div class="follow-item-top">
+              <strong>Direct Email &amp; Errata</strong>
+              <a href="mailto:ali.behzadian@gmail.com">ali.behzadian@gmail.com →</a>
+            </div>
+            <span>Spotted an error or a sharper Staff mitigation? Write with the chapter title — I read every note.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Ali -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="kicker">About the Author</div>
+        <h2 class="section-title">Ali Behzadian</h2>
+        <div class="about-grid">
+          <img class="about-photo" src="../assets/img/ali-profile.jpg" alt="Ali Behzadian portrait">
+          <div class="about-text">
+            <p>
+              I am a Senior backend engineer with 20+ years of experience building and scaling fintech, payment processing, and distributed systems — alongside leading multidisciplinary engineering teams.
+            </p>
+            <p>
+              I originally wrote <em>What Breaks First</em> while preparing for Senior and Staff interviews I actually had to pass, then spent a year turning those notes into the reference I wished existed: realistic conversations, real production failure modes, and techniques derived from first principles instead of buzzword lists.
+            </p>
+            <p>
+              If the free sample or the full book helped you in an interview room — or if you disagree with a trade-off — I would genuinely like to hear from you at <a href="mailto:ali.behzadian@gmail.com">ali.behzadian@gmail.com</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2026 Ali Behzadian · behzadian.info</span>
+        <span>
+          <a href="../downloads/what-breaks-first-free-sampler.pdf" download>Free 5-Chapter PDF</a> ·
+          <a href="https://blog.behzadian.info" target="_blank" rel="noopener">Blog</a> ·
+          <a href="https://payhip.com/alibehzadian" target="_blank" rel="noopener">Payhip</a> ·
+          <a href="https://www.youtube.com/@alibehzadian" target="_blank" rel="noopener">YouTube</a>
+        </span>
+      </div>
+      <p class="footer-note">
+        The System Design Delivery Framework referenced in the book's Introduction is the work of Stefan Mai and Evan King of Hello Interview, used with attribution. This site and book are independent works and are not affiliated with or endorsed by Hello Interview.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
+

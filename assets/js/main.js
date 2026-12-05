@@ -1,264 +1,178 @@
-/**
-* Template Name: MyResume - v4.3.0
-* Template URL: https://bootstrapmade.com/free-html-bootstrap-template-my-resume/
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
+/* ==========================================================================
+   behzadian.info — Lightweight Vanilla JS
+   1) Interactive 30-second Whiteboard Trap preview (2 live scenarios)
+   2) Full Book 28-Problem TOC filter (All vs. 5 Free Sample Chapters)
+   ========================================================================== */
+
 (function () {
   "use strict";
 
-  /**
-   * Easy selector helper function
-   */
-  const select = (el, all = false) => {
-    el = el.trim()
-    if (all) {
-      return [...document.querySelectorAll(el)]
-    } else {
-      return document.querySelector(el)
-    }
-  }
+  const TRAPS = {
+    payment: {
+      eyebrow: "LIVE SAMPLE TRAP · CHAPTER 21 (PAYMENT PROCESSING)",
+      heading: "3:00 AM Incident: The 10-Second Payment Timeout",
+      time: "03:12 UTC",
+      incidentTitle: "POST /payments timed out after 10 seconds — did the money move?",
+      incidentBody:
+        "Your payment service called the external processor. Ten seconds passed and the TCP socket timed out. Four realistic actions sit on the whiteboard. Pick the ONE action that neither double-charges the customer nor loses a captured charge:",
+      options: [
+        {
+          key: "A",
+          text: "Mark the row FAILED, return 503, and let checkout retry cleanly with a fresh request.",
+          correct: false,
+          feedback:
+            "Dangerous. A timeout is an unknown, not a failure. The external processor may have captured the card — marking FAILED throws away your proof, and a fresh retry without the same idempotency key double-charges the customer.",
+        },
+        {
+          key: "B",
+          text: "Wait 30 seconds, then send an automatic refund just in case the charge succeeded.",
+          correct: false,
+          feedback:
+            "Breaks state-machine invariants. You cannot refund a charge whose outcome is still unknown or declined — and if the original charge never went through, you just issued an illegal operation.",
+        },
+        {
+          key: "C",
+          text: "Leave the row PENDING, return 202, settle via status API or webhook, and retry ONLY with the exact same Idempotency-Key.",
+          correct: true,
+          feedback:
+            "Staff-level call. Persist the pending row durably BEFORE calling the processor, treat timeout as unknown, reconcile via status API/webhook, and back concurrent retries with UNIQUE (merchant_id, idempotency_key) in the DB.",
+        },
+        {
+          key: "D",
+          text: "Call the processor first and only insert the transaction row into your DB once 200 OK returns.",
+          correct: false,
+          feedback:
+            "Silent money loss. If your process crashes between the processor capturing funds and your DB insert, you took the customer's money and left zero durable record to recover.",
+        },
+      ],
+    },
+    viral: {
+      eyebrow: "LIVE SAMPLE TRAP · CHAPTER 1 (URL SHORTENER)",
+      heading: "Viral Spike: One Short Link Melts the Cluster",
+      time: "09:14 UTC",
+      incidentTitle: "Cluster average Redis CPU is a calm 18% — yet unrelated links are timing out",
+      incidentBody:
+        "A creator with 12M followers posts one short link. Your 10-node consistent-hashed Redis cluster looks fine on average, yet p99 latency explodes and unrelated redirects fail. What breaks first?",
+      options: [
+        {
+          key: "A",
+          text: "Nothing in Redis — consistent hashing spreads the viral link's requests evenly across all 10 nodes, so Postgres must be out of connections.",
+          correct: false,
+          feedback:
+            "The classic interview trap. Consistent hashing spreads KEYS across nodes, not requests for ONE hot key. Every redirect for that single short code still lands on the same shard.",
+        },
+        {
+          key: "B",
+          text: "The single Redis shard holding that code — its CPU and NIC burn while the cluster average looks calm, taking every co-located key down with it.",
+          correct: true,
+          feedback:
+            "Exact call. One viral code hashes to one shard. Fix: cache the 302 at the CDN edge so the storm dies at the PoP — or replicate the hot key onto many nodes — and keep click counting strictly off the redirect path.",
+        },
+        {
+          key: "C",
+          text: "7-character Base62 codes exhausted the keyspace under load and started colliding.",
+          correct: false,
+          feedback:
+            "62^7 is ~3.5 trillion codes — decades of headroom at 100M creates/day. Keyspace length is not the bottleneck; hot-key concentration is.",
+        },
+        {
+          key: "D",
+          text: "HTTP 302 redirects created a browser redirect loop against the load balancer.",
+          correct: false,
+          feedback:
+            "302 Found simply tells browsers not to cache the redirect permanently so analytics/deletes still work — it does not cause redirect loops.",
+        },
+      ],
+    },
+  };
 
-  /**
-   * Easy event listener function
-   */
-  const on = (type, el, listener, all = false) => {
-    let selectEl = select(el, all)
-    if (selectEl) {
-      if (all) {
-        selectEl.forEach(e => e.addEventListener(type, listener))
-      } else {
-        selectEl.addEventListener(type, listener)
-      }
-    }
-  }
+  function initTrapWidget() {
+    const root = document.getElementById("live-trap");
+    if (!root) return;
 
-  /**
-   * Easy on scroll event listener 
-   */
-  const onscroll = (el, listener) => {
-    el.addEventListener('scroll', listener)
-  }
+    const eyebrowEl = root.querySelector("[data-trap-eyebrow]");
+    const headingEl = root.querySelector("[data-trap-heading]");
+    const timeEl = root.querySelector("[data-trap-time]");
+    const titleEl = root.querySelector("[data-trap-title]");
+    const bodyEl = root.querySelector("[data-trap-body]");
+    const optionsEl = root.querySelector("[data-trap-options]");
+    const verdictEl = root.querySelector("[data-trap-verdict]");
+    const verdictHeadEl = root.querySelector("[data-trap-verdict-head]");
+    const verdictTextEl = root.querySelector("[data-trap-verdict-text]");
+    const tabs = root.querySelectorAll(".trap-tab");
 
-  /**
-   * Navbar links active state on scroll
-   */
-  let navbarlinks = select('#navbar .scrollto', true)
-  const navbarlinksActive = () => {
-    let position = window.scrollY + 200
-    navbarlinks.forEach(navbarlink => {
-      if (!navbarlink.hash) return
-      let section = select(navbarlink.hash)
-      if (!section) return
-      if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
-        navbarlink.classList.add('active')
-      } else {
-        navbarlink.classList.remove('active')
-      }
-    })
-  }
-  window.addEventListener('load', navbarlinksActive)
-  onscroll(document, navbarlinksActive)
+    function renderTrap(id) {
+      const trap = TRAPS[id];
+      if (!trap) return;
 
-  /**
-   * Scrolls to an element with header offset
-   */
-  const scrollto = (el) => {
-    let elementPos = select(el).offsetTop
-    window.scrollTo({
-      top: elementPos,
-      behavior: 'smooth'
-    })
-  }
+      tabs.forEach((t) => t.classList.toggle("active", t.dataset.trapId === id));
+      eyebrowEl.textContent = trap.eyebrow;
+      headingEl.textContent = trap.heading;
+      timeEl.textContent = trap.time;
+      titleEl.textContent = trap.incidentTitle;
+      bodyEl.textContent = trap.incidentBody;
+      verdictEl.classList.remove("visible", "wrong-pick");
 
-  /**
-   * Back to top button
-   */
-  let backtotop = select('.back-to-top')
-  if (backtotop) {
-    const toggleBacktotop = () => {
-      if (window.scrollY > 100) {
-        backtotop.classList.add('active')
-      } else {
-        backtotop.classList.remove('active')
-      }
-    }
-    window.addEventListener('load', toggleBacktotop)
-    onscroll(document, toggleBacktotop)
-  }
+      optionsEl.innerHTML = "";
+      trap.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "trap-opt";
+        btn.innerHTML = `<span class="trap-opt-key">${opt.key}</span><span>${opt.text}</span>`;
 
-  /**
-   * Mobile nav toggle
-   */
-  on('click', '.mobile-nav-toggle', function (e) {
-    select('body').classList.toggle('mobile-nav-active')
-    this.classList.toggle('bi-list')
-    this.classList.toggle('bi-x')
-  })
-
-  /**
-   * Scrool with ofset on links with a class name .scrollto
-   */
-  on('click', '.scrollto', function (e) {
-    if (select(this.hash)) {
-      e.preventDefault()
-
-      let body = select('body')
-      if (body.classList.contains('mobile-nav-active')) {
-        body.classList.remove('mobile-nav-active')
-        let navbarToggle = select('.mobile-nav-toggle')
-        navbarToggle.classList.toggle('bi-list')
-        navbarToggle.classList.toggle('bi-x')
-      }
-      scrollto(this.hash)
-    }
-  }, true)
-
-  /**
-   * Scroll with ofset on page load with hash links in the url
-   */
-  window.addEventListener('load', () => {
-    if (window.location.hash) {
-      if (select(window.location.hash)) {
-        scrollto(window.location.hash)
-      }
-    }
-  });
-
-  /**
-   * Preloader
-   */
-  let preloader = select('#preloader');
-  if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove()
-    });
-  }
-
-  /**
-   * Hero type effect
-   */
-  const typed = select('.typed')
-  if (typed) {
-    let typed_strings = typed.getAttribute('data-typed-items')
-    typed_strings = typed_strings.split(',')
-    new Typed('.typed', {
-      strings: typed_strings,
-      loop: true,
-      typeSpeed: 100,
-      backSpeed: 50,
-      backDelay: 2000
-    });
-  }
-
-  /**
-   * Skills animation
-   */
-  let skilsContent = select('.skills-content');
-  if (skilsContent) {
-    new Waypoint({
-      element: skilsContent,
-      offset: '80%',
-      handler: function (direction) {
-        let progress = select('.progress .progress-bar', true);
-        progress.forEach((el) => {
-          el.style.width = el.getAttribute('aria-valuenow') + '%'
+        btn.addEventListener("click", () => {
+          const allBtns = optionsEl.querySelectorAll(".trap-opt");
+          allBtns.forEach((b, i) => {
+            b.classList.remove("is-correct", "is-wrong");
+            if (trap.options[i].correct) {
+              b.classList.add("is-correct");
+            }
+          });
+          if (!opt.correct) {
+            btn.classList.add("is-wrong");
+            verdictEl.classList.add("wrong-pick");
+            verdictHeadEl.textContent = `Not quite — Option ${opt.key} breaks in production`;
+          } else {
+            verdictEl.classList.remove("wrong-pick");
+            verdictHeadEl.textContent = `Spot on — Option ${opt.key} is the Staff call`;
+          }
+          verdictTextEl.textContent = opt.feedback;
+          verdictEl.classList.add("visible");
         });
-      }
-    })
-  }
 
-  /**
-   * Porfolio isotope and filter
-   */
-  window.addEventListener('load', () => {
-    let portfolioContainer = select('.portfolio-container');
-    if (portfolioContainer) {
-      let portfolioIsotope = new Isotope(portfolioContainer, {
-        itemSelector: '.portfolio-item'
+        optionsEl.appendChild(btn);
       });
-
-      let portfolioFilters = select('#portfolio-flters li', true);
-
-      on('click', '#portfolio-flters li', function (e) {
-        e.preventDefault();
-        portfolioFilters.forEach(function (el) {
-          el.classList.remove('filter-active');
-        });
-        this.classList.add('filter-active');
-
-        portfolioIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-        portfolioIsotope.on('arrangeComplete', function () {
-          AOS.refresh()
-        });
-      }, true);
     }
 
-  });
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => renderTrap(tab.dataset.trapId));
+    });
 
-  /**
-   * Initiate portfolio lightbox 
-   */
-  const portfolioLightbox = GLightbox({
-    selector: '.portfolio-lightbox'
-  });
+    renderTrap("payment");
+  }
 
-  /**
-   * Initiate portfolio details lightbox 
-   */
-  const portfolioDetailsLightbox = GLightbox({
-    selector: '.portfolio-details-lightbox',
-    width: '90%',
-    height: '90vh'
-  });
+  function initTocFilter() {
+    const buttons = document.querySelectorAll(".filter-btn");
+    const items = document.querySelectorAll(".toc-item");
+    if (!buttons.length || !items.length) return;
 
-  /**
-   * Portfolio details slider
-   */
-  new Swiper('.portfolio-details-slider', {
-    speed: 400,
-    loop: true,
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false
-    },
-    pagination: {
-      el: '.swiper-pagination',
-      type: 'bullets',
-      clickable: true
-    }
-  });
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.filter;
+        buttons.forEach((b) => b.classList.toggle("active", b === btn));
+        items.forEach((item) => {
+          if (mode === "free") {
+            item.classList.toggle("is-hidden", !item.classList.contains("is-free"));
+          } else {
+            item.classList.remove("is-hidden");
+          }
+        });
+      });
+    });
+  }
 
-  /**
-   * Testimonials slider
-   */
-  new Swiper('.testimonials-slider', {
-    speed: 600,
-    loop: true,
-    autoplay: {
-      delay: 10000,
-      disableOnInteraction: false
-    },
-    slidesPerView: 'auto',
-    pagination: {
-      el: '.swiper-pagination',
-      type: 'bullets',
-      clickable: true
-    }
+  document.addEventListener("DOMContentLoaded", () => {
+    initTrapWidget();
+    initTocFilter();
   });
-
-  /**
-   * Animation on scroll
-   */
-  window.addEventListener('load', () => {
-    AOS.init({
-      duration: 1000,
-      easing: 'ease-in-out',
-      once: true,
-      mirror: false
-    })
-  });
-
-})()
+})();
